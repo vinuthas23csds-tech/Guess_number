@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Guess Number" />
+    <title>Guess The Number - 2 Player Online</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <main class="container">
+      <h1>Guess The Number</h1>
+      <p class="subtitle">Online 2-player turn-based mode • Lavender Numbers</p>
+
+      <section class="card" id="lobbyCard">
+        <h2>Lobby</h2>
+
+        <label for="nameInput">Your name</label>
+        <input id="nameInput" type="text" maxlength="20" placeholder="Player name" />
+
+        <label for="rangeSelect">Choose range</label>
+        <select id="rangeSelect">
+          <option value="10">1 - 10</option>
+          <option value="100" selected>1 - 100</option>
+          <option value="500">1 - 500</option>
+          <option value="1000">1 - 1000</option>
+        </select>
+
+        <div class="row">
+          <button id="createBtn">Create Room</button>
+        </div>
+
+        <div class="join-row">
+          <input id="roomCodeInput" type="text" maxlength="5" placeholder="Room code" />
+          <button id="joinBtn">Join Room</button>
+        </div>
+
+        <div class="qr-panel" id="qrPanel">
+          <h3>Join On Phone</h3>
+          <p class="hint" id="qrUrlText">Generating phone link...</p>
+          <canvas id="qrCanvas" width="160" height="160" aria-label="Phone join QR code"></canvas>
+        </div>
+
+        <p class="hint">Share room code with your friend.</p>
+      </section>
+
+      <section class="card hidden" id="gameCard">
+        <h2>Room <span id="roomCodeLabel">-----</span></h2>
+        <p class="players" id="playersLabel"></p>
+        <p class="players" id="youLabel"></p>
+        <p class="players" id="connectionLabel">Connection: Waiting...</p>
+        <p class="players">Range: 1 - <span id="rangeLabel">100</span></p>
+        <p class="players">Score (Best of 3): <span id="scoreLabel">0 - 0</span></p>
+        <p id="turnBadge" class="turn-badge turn-waiting">Waiting for game...</p>
+        <p id="statusLabel">Waiting...</p>
+
+        <div id="secretPanel" class="panel hidden">
+          <h3>Set Your Secret Number</h3>
+          <label id="secretRangeLabel" for="secretInput">Set secret number (1-100)</label>
+          <input id="secretInput" type="number" min="1" max="100" placeholder="e.g. 42" />
+          <button id="setSecretBtn">Save Secret</button>
+        </div>
+
+        <div id="guessPanel" class="panel hidden">
+          <h3>Round Guess</h3>
+          <label id="guessRangeLabel" for="guessInput">Enter your guess (1-100)</label>
+          <input id="guessInput" type="number" min="1" max="100" placeholder="Try your luck" />
+          <button id="guessBtn">Submit Guess</button>
+        </div>
+
+        <p class="attempts">Round: <span id="roundLabel">1</span></p>
+        <p class="attempts">Your attempts: <span id="yourAttemptsLabel">0</span> | Opponent attempts: <span id="oppAttemptsLabel">0</span></p>
+        <div id="rematchPanel" class="panel hidden">
+          <h3>Rematch Vote</h3>
+          <button id="rematchBtn">Vote Play Again</button>
+          <p class="hint" id="rematchVotesLabel">Waiting for game result...</p>
+        </div>
+        <p class="hint" id="privateHintLabel"></p>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

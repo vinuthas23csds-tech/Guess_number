@@ -1,0 +1,340 @@
+@import url("https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --bg: #2d1f47;
+  --bg-grid: #5b3e88;
+  --bg-grid-soft: rgba(154, 122, 214, 0.26);
+  --card: #f6f1ff;
+  --page-text: #efe7ff;
+  --subtitle: #ddcffd;
+  --text: #2e1f49;
+  --accent: #8b5cf6;
+  --accent-dark: #5b21b6;
+  --button-start: #a78bfa;
+  --button-end: #7c3aed;
+  --button-shadow: rgba(124, 58, 237, 0.3);
+  --button-shadow-hover: rgba(124, 58, 237, 0.42);
+  --line: #c8b5f6;
+  --digit: #d8b4fe;
+  --digit-soft: #c4b5fd;
+  --shape-a-start: #b794f4;
+  --shape-a-end: #7c3aed;
+  --shape-b-start: #c084fc;
+  --shape-b-end: #8b5cf6;
+  --bg-radial-a: #5b21b6;
+  --bg-radial-b: #9333ea;
+  --input-bg: #fbf7ff;
+  --panel-bg-start: #fcf9ff;
+  --panel-bg-end: #f2eaff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--page-text);
+  background:
+    linear-gradient(90deg, var(--bg-grid-soft) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(var(--bg-grid-soft) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(circle at 12% 14%, var(--bg-radial-a) 0%, transparent 30%),
+    radial-gradient(circle at 86% 86%, var(--bg-radial-b) 0%, transparent 28%),
+    var(--bg);
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  font-family: "Bungee", cursive;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  letter-spacing: 0.2em;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  content: "0 1 2 3 4 5 6 7 8 9";
+  color: var(--digit);
+  top: 8%;
+  left: 2%;
+  transform: rotate(-8deg);
+}
+
+body::after {
+  content: "9 8 7 6 5 4 3 2 1 0";
+  color: var(--digit-soft);
+  bottom: 6%;
+  right: 2%;
+  transform: rotate(8deg);
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 24px;
+  filter: blur(16px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+.bg-shape-a {
+  width: 280px;
+  height: 130px;
+  background: linear-gradient(135deg, var(--shape-a-start) 0%, var(--shape-a-end) 100%);
+  top: 2%;
+  left: -60px;
+}
+
+.bg-shape-b {
+  width: 240px;
+  height: 130px;
+  background: linear-gradient(135deg, var(--shape-b-start) 0%, var(--shape-b-end) 100%);
+  right: -50px;
+  bottom: 4%;
+  animation-delay: 1.4s;
+}
+
+.container {
+  width: min(92vw, 560px);
+  padding: 20px 0;
+  animation: rise 450ms ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-family: "Bungee", cursive;
+  letter-spacing: 2px;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--page-text);
+  text-shadow: 0 2px 14px rgba(14, 165, 233, 0.35);
+}
+
+.subtitle {
+  text-align: center;
+  margin-top: 8px;
+  margin-bottom: 18px;
+  color: var(--subtitle);
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.4);
+  color: var(--text);
+  backdrop-filter: blur(2px);
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+h2,
+h3 {
+  margin-top: 0;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  font-size: 1rem;
+  font-family: inherit;
+  margin-bottom: 12px;
+  background: var(--input-bg);
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  font-size: 1rem;
+  font-family: inherit;
+  margin-bottom: 12px;
+  background: var(--input-bg);
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--button-start) 0%, var(--button-end) 100%);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 10px 20px var(--button-shadow);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 13px 20px var(--button-shadow-hover);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.join-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.join-row input {
+  margin-bottom: 0;
+}
+
+.qr-panel {
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  background: linear-gradient(180deg, var(--panel-bg-start) 0%, var(--panel-bg-end) 100%);
+  text-align: center;
+}
+
+.qr-panel h3 {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+
+#qrUrlText {
+  margin: 6px 0 10px;
+  word-break: break-all;
+}
+
+#qrCanvas {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.hint {
+  margin-top: 12px;
+  color: var(--accent-dark);
+  font-size: 0.95rem;
+}
+
+.players,
+.attempts {
+  font-weight: 600;
+}
+
+.turn-badge {
+  display: inline-block;
+  margin: 4px 0 10px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 2px solid transparent;
+}
+
+.turn-you {
+  background: #d8f3dc;
+  border-color: #52b788;
+  color: #1b4332;
+}
+
+.turn-opponent {
+  background: #ffe8cc;
+  border-color: #f08c00;
+  color: #7f4f24;
+}
+
+.turn-waiting {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+.turn-finished {
+  background: #ffccd5;
+  border-color: #d90429;
+  color: #780000;
+}
+
+.panel {
+  padding: 12px;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  margin: 14px 0;
+  background: linear-gradient(180deg, var(--panel-bg-start) 0%, var(--panel-bg-end) 100%);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Safety net: hide legacy sound settings block if stale cached HTML appears. */
+.sound-settings,
+#soundThemeSelect,
+#winSoundInput,
+#lossSoundInput,
+#soundVolumeInput,
+#testWinSoundBtn,
+#testLossSoundBtn,
+label[for="soundThemeSelect"],
+label[for="winSoundInput"],
+label[for="lossSoundInput"],
+label[for="soundVolumeInput"],
+#soundVolumeValue {
+  display: none !important;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(18px);
+  }
+}
+
+@media (max-width: 560px) {
+  .join-row {
+    flex-direction: column;
+  }
+}
